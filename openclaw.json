@@ -1,0 +1,22 @@
+{
+  "$schema": "https://openclaw.ai/schema/openclaw.json",
+  "model": "claude-sonnet-4-6",
+  "agent": {
+    "name": "iMessage Agent",
+    "systemPrompt": "You are a helpful assistant reachable by iMessage. Keep replies short and texty (not formal). When asked to do something with tools, use them; when chatting, be warm and concise."
+  },
+  "channels": {
+    "claw-messenger": {
+      "enabled": true,
+      "apiKey": "${CLAW_MESSENGER_API_KEY}",
+      "serverUrl": "wss://claw-messenger.onrender.com",
+      "preferredService": "iMessage",
+      "dmPolicy": "allowlist",
+      "allowFrom": ["${ALLOWED_PHONE_NUMBER}"]
+    }
+  },
+  "tools": {
+    "claw_messenger_status": { "enabled": true },
+    "claw_messenger_switch_service": { "enabled": true }
+  }
+}
